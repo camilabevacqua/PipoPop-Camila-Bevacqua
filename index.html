@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PipoPop</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="screen-menu" class="screen screen--active" aria-label="Main menu">
+        <div class="menu-card">
+          <h1 class="logo">PipoPop</h1>
+          <button id="btn-play" class="btn btn--primary" type="button">Play</button>
+          <button id="btn-settings" class="btn btn--secondary" type="button">Settings</button>
+          <button id="btn-exit" class="btn btn--danger" type="button">Exit</button>
+        </div>
+      </section>
+
+      <section id="screen-settings" class="screen" aria-label="Settings">
+        <div class="menu-card">
+          <h2 class="screen-title">Settings</h2>
+
+          <label class="toggle-row">
+            <span>Music</span>
+            <input id="toggle-music" type="checkbox" checked />
+          </label>
+
+          <label class="toggle-row">
+            <span>Sound</span>
+            <input id="toggle-sfx" type="checkbox" checked />
+          </label>
+
+          <button id="btn-back-menu" class="btn btn--secondary" type="button">Back to menu</button>
+        </div>
+      </section>
+
+      <section id="screen-level-1" class="screen" aria-label="Level 1">
+        <div class="menu-card">
+          <h2 class="screen-title">Level 1</h2>
+          <div class="game-stage">
+            <canvas id="game-canvas" class="game-canvas" width="1080" height="1920" aria-label="Main game canvas"></canvas>
+            <div id="fever-zones" class="fever-zones" aria-label="Fever zones">
+              <div class="fever-slot" data-slot-index="0">10.000</div>
+              <div class="fever-slot" data-slot-index="1">50.000</div>
+              <div class="fever-slot fever-slot--center" data-slot-index="2">100.000</div>
+              <div class="fever-slot" data-slot-index="3">50.000</div>
+              <div class="fever-slot" data-slot-index="4">10.000</div>
+            </div>
+          </div>
+          <div class="fever-meter">
+            <div class="fever-meter__label">Fever Time</div>
+            <div class="fever-meter__track">
+              <div id="fever-fill" class="fever-meter__fill"></div>
+            </div>
+          </div>
+          <div class="shots-meter" aria-label="Shots left">
+            <div id="shots-label" class="shots-meter__label">Shots: 6</div>
+            <div id="shots-dots" class="shots-meter__dots">
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              
+            </div>
+          </div>
+          <button id="btn-restart-level" class="btn btn--primary is-hidden" type="button">
+            Restart level
+          </button>
+          <button id="btn-back-from-level" class="btn btn--secondary" type="button">Back to menu</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
